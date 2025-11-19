@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Profile Card</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background: #f0f0f0;
+        }
+
+        #profileCard {
+            width: 250px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            transition: 0.3s ease;
+        }
+
+        #profileCard.active-status {
+            background: #c2ffd1;
+            box-shadow: 0px 0px 15px rgba(0, 150, 0, 0.5);
+        }
+
+        img {
+        width: 100%;
+         height: auto;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="profileCard">
+        <img id="profileImage" src="646bbab3f5f30a852dcc4eea_what is vitiligo (1).jpg" alt="Profile Picture" width="300" height="200"> 
+        <h2 id="profileName">Kamvalethu Mgolozeli</h2>
+        <p id="profileRole">Software Developer</p>
+        <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+        <button id="updateNameBtn">Update Name</button>
+        <button id="updateRoleBtn">Update Role</button>
+        <button id="toggleStatusBtn">Toggle Active Status</button>
+        <br><br>
+        <button id="changeImageBtn">Change Image</button>
+    </div>
+
+    <script>
+        const profileName = document.getElementById("profileName");
+        const profileRole = document.getElementById("profileRole");
+        const profileCard = document.getElementById("profileCard");
+        const profileImage = document.getElementById("profileImage");
+
+        // --- TASK 1: Update Name ---
+        document.getElementById("updateNameBtn").addEventListener("click", () => {
+            const newName = prompt("Enter a new name:");
+            if (newName) profileName.textContent = newName;
+        });
+
+        // --- TASK 1: Update Role ---
+        document.getElementById("updateRoleBtn").addEventListener("click", () => {
+            const newRole = prompt("Enter a new role:");
+            if (newRole) profileRole.textContent = newRole;
+        });
+
+        // --- TASK 2: Toggle Active Status ---
+        document.getElementById("toggleStatusBtn").addEventListener("click", () => {
+            profileCard.classList.toggle("active-status");
+        });
+
+        // --- BONUS TASK: Change Image ---
+        document.getElementById("changeImageBtn").addEventListener("click", () => {
+            const newImageURL = prompt("Enter a new image URL:");
+            if (newImageURL) profileImage.src = newImageURL;
+        });
+    </script>
+
+</body>
+</html>
